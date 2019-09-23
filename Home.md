@@ -2,21 +2,25 @@ Welcome to the logix wiki!
 
 Here are some short explanations what to do, and where to start
 
-# What is logix  
+# What is logix:  
 logix is meant to be a micro-python based "OS" to maintain your ESP8266. It tries to perform under the hood all the annoying tasks you'd be copy-pasting from one project to another.
 
 All nodes need to login to your WiFi and MQTT, to sync states with the server, and report occasionally about different readings.
 
 With Logix you can either write python code to implement your logic, or use the pre-defined "handler" classes to perform standard operations.
 
-# How to install
-Logix requires upython (micro-python) to run, and contains only several .py files.
-Currently developed using `esp8266-20190529-v1.11.bin` image.
-If you install from scratch, you should flash that image (or a newer one??), enable webREPL (recommended), and then deploy the files, preferably using REPL (=The same USB cable you used to flash the python on)
-Minor tweaks can later be deployed using webREPL (i.e. over TCP), so you don't need to access the device physically.
-I might provide images for some chips (e.g. Wemos D1-mini) that already contain a simple MQTT switch, which is a shorter way for beginners.
+* While the node runs, you can still access it and get the python console. You can change settings, reboot, etc.
+* If the MQTT connection fails, after a predefined timeout, the callback `on_mqtt_disconnect` is activated, resetting all outputs (e.g. closing the irrigation).
+* When connection is re-established, the switches will sync themselves to the saved state in the central machine (=MQTT server)  
 
-I currently use pycharm (edu) with upython plugin for development and deployment. Still not sure how to deploy multiple files in a single click, but this project doesn't have too many.
+# How to install
+Logix requires upython (micro-python) to run, and contains only several .py files.  
+Currently developed using `esp8266-20190529-v1.11.bin` image.  
+If you install from scratch, you should flash that image (or a newer one??), enable webREPL (recommended), and then deploy the files, preferably using REPL (=The same USB cable you used to flash the python on)
+Minor tweaks can later be deployed using webREPL (i.e. over TCP), so you don't need to access the device physically.  
+I might provide images for some chips (e.g. Wemos D1-mini) that already contain a simple MQTT switch, which is a shorter way for beginners.  
+
+I currently use pycharm (edu) with upython plugin for development and deployment. Still not sure how to deploy multiple files in a single click, but this project doesn't have too many.  
 
 
 # How to write for logix
