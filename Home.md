@@ -14,13 +14,15 @@ With Logix you can either write python code to implement your logic, or use the 
 * When connection is re-established, the switches will sync themselves to the saved state in the central machine (=MQTT server)  
 
 # How to install
-Logix requires upython (micro-python) to run, and contains only several .py files.  
-Currently developed using `esp8266-20190529-v1.11.bin` image.  
-If you install from scratch, you should flash that image (or a newer one??), enable webREPL (recommended), and then deploy the files, preferably using REPL (=The same USB cable you used to flash the python on)
-Minor tweaks can later be deployed using webREPL (i.e. over TCP), so you don't need to access the device physically.  
-I might provide images for some chips (e.g. Wemos D1-mini) that already contain a simple MQTT switch, which is a shorter way for beginners.  
-
-I currently use pycharm (edu) with upython plugin for development and deployment. Still not sure how to deploy multiple files in a single click, but this project doesn't have too many.  
+* Logix requires [upython](http://micropython.org/download) (micro-python) to run, and contains only several .py files.  
+* Currently developed using `esp8266-20190529-v1.11.bin` image.  
+* If you install from scratch:
+* * Flash the python image (or a newer one??) using [esptool](https://github.com/espressif/esptool) or alike. 
+* * [Recommended] enable webREPL. This enables remote python prompt and file exchange (https://github.com/micropython/micropython)
+* *  Deploy the files (over USB or webREPL)
+* * I found the pycharm + micro:bit plugin extremely useful: https://blog.jetbrains.com/pycharm/2018/01/micropython-plugin-for-pycharm/  
+* I might provide images for some chips (e.g. Wemos D1-mini) that already contain a simple MQTT switch, which is a shorter way for beginners.  
+* Once you're happy with the installation, you can read the flash and save as an image on your computer for backup or duplication of the node.  
 
 
 # How to write for logix
@@ -78,5 +80,6 @@ You can define any of the standard callbacks. Have a look at `logix_skeleton` to
 Don't put the chip to sleep in your functions. You get the `curr_time_ms` so you can delay your code using a state-machine.  
 Don't use the internal `machine.Timer` objects. Here also, build a state machine using the `curr_time_ms`.  
 
-
+## How to work with Logix ?
+*
 
